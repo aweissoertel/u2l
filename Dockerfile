@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- Build: TypeScript → dist/ -------------------------------------------------
-FROM node:26.13.1-alpine3.24 AS build
+FROM node:26.14.0-alpine3.24 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
@@ -10,13 +10,13 @@ COPY src ./src
 RUN npm run build
 
 # --- Nur Laufzeit-Abhängigkeiten -------------------------------------------------
-FROM node:26.13.1-alpine3.24 AS deps
+FROM node:26.14.0-alpine3.24 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --ignore-scripts
 
 # --- Laufzeit-Image --------------------------------------------------------------
-FROM node:26.13.1-alpine3.24
+FROM node:26.14.0-alpine3.24
 ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0
